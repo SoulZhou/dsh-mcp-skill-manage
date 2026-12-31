@@ -74,7 +74,7 @@ const index = {
         zh: '侧边栏页面统一管理多工具 skill 与 MCP：增删改查、跨工具共享、导入导出、备份恢复、连接体检。',
       },
       icon: `https://raw.githubusercontent.com/${repositoryPath}/main/icon.svg`,
-      author: 'sunChargedd',
+      author: repositoryPath.split('/')[0],
       homepage: `${repositoryUrl}#readme`,
       repository: { url: repositoryUrl },
       metadata: {

@@ -11,6 +11,20 @@ then run `npm run bump:patch|minor|major` to cut a dated release section and upd
 
 ## [Unreleased]
 
+## [0.5.8] - 2026-12-31
+
+### Changed
+
+- `SoulZhou/dsh-mcp-skill-manage` is now the explicitly maintained distribution for
+  DSH 0.4.x. Repository homepage, issues, contribution/security/conduct contacts,
+  both READMEs, the Awesome listing template, the self-hosted market index author
+  and the release version now identify the maintained repository; fixes and
+  releases here no longer depend on upstream merging. Upstream authorship and
+  MIT copyright remain credited.
+- Documentation now describes the DSH 0.4 owner-Peer route authentication used by
+  the 0.5.7 fix, while retaining the legacy DSH 0.2 `connection.requestRejection`
+  path in the compatibility notes.
+
 ## [0.5.7] - 2026-12-31
 
 ### Fixed

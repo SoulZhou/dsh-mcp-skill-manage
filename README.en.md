@@ -8,7 +8,7 @@
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Node](https://img.shields.io/badge/node-%3E%3D20-brightgreen)](package.json)
-[![Fork version](https://img.shields.io/badge/fork%20version-0.5.7-brightgreen)](https://github.com/SoulZhou/dsh-mcp-skill-manage)
+[![Maintained version](https://img.shields.io/badge/maintained%20version-0.5.8-brightgreen)](https://github.com/SoulZhou/dsh-mcp-skill-manage)
 [![CI](https://github.com/SoulZhou/dsh-mcp-skill-manage/actions/workflows/ci.yml/badge.svg)](https://github.com/SoulZhou/dsh-mcp-skill-manage/actions/workflows/ci.yml)
 
 [中文](README.md) | **English**
@@ -16,6 +16,8 @@
 </div>
 
 ---
+
+> **Maintenance status**: [`SoulZhou/dsh-mcp-skill-manage`](https://github.com/SoulZhou/dsh-mcp-skill-manage) is the actively maintained distribution for DSH 0.4.x. Fixes, compatibility updates and releases happen here and no longer depend on upstream merging them. The upstream repository and original author remain credited as the historical source. Please open issues, pull requests and security reports in this repository.
 
 A [DeepSeek Harness (DSH)](https://github.com/deepseek-ai/deepseek-harness) Web plugin that manages **skills** (`SKILL.md`) and **MCP servers** across DSH, Claude Code, Codex, Cursor, Windsurf, Gemini CLI, OpenCode, Qwen Code, iFlow, Kimi, Qoder, Trae, Lingma, CodeBuddy and Cline/Roo/Kilo — instead of hand-editing `~/.claude.json`, `~/.codex/config.toml`, `~/.cursor/mcp.json` and the DSH profile patch.
 
@@ -37,19 +39,19 @@ A [DeepSeek Harness (DSH)](https://github.com/deepseek-ai/deepseek-harness) Web 
 
 | | Requirement |
 | --- | --- |
-| **DSH** | **`>=0.2.1-rc.3 <0.3.0` or `>=0.4.0-0 <0.5.0-0`**. This fork is tested against **DSH Desktop 0.4.0-rc.2** on Windows for `mcp_skill_manager` `overview`, `list_mcp` and `list_skills`; upstream 0.5.5 was verified against 0.2.1-rc.3 |
+| **DSH** | **`>=0.2.1-rc.3 <0.3.0` or `>=0.4.0-0 <0.5.0-0`**. This maintained distribution is tested against **DSH Desktop 0.4.0-rc.2** on Windows for `mcp_skill_manager` `overview`, `list_mcp` and `list_skills`; upstream 0.5.5 was verified against 0.2.1-rc.3 |
 | **Node.js** | `>=20` (the runtime DSH ships; the plugin has zero npm dependencies) |
-| **Platform** | upstream verified on macOS; the test suite is cross-platform and passes in full on this fork under Windows 10 (10.0.19045) + Node 24.21.0 |
+| **Platform** | upstream verified on macOS; the test suite is cross-platform and passes in full on this maintained distribution under Windows 10 (10.0.19045) + Node 24.21.0 |
 
-`package.json` declares `engines.dsh`, so DSH checks compatibility before installing or loading the plugin and refuses it with a clear message instead of crashing at runtime. The self-hosted market index carries the same requirement. The plugin uses the `sidebar.panellist` / `main` slots, `ctx.locale`, `ctx.webServer.register`, `ctx.tools.register`, `profileContext` and `connection.requestRejection`; a future DSH 0.5 that changes those APIs will need a matching plugin release.
+`package.json` declares `engines.dsh`, so DSH checks compatibility before installing or loading the plugin and refuses it with a clear message instead of crashing at runtime. The self-hosted market index carries the same requirement. The plugin uses the `sidebar.panellist` / `main` slots, `ctx.locale`, `ctx.webServer.register`, `ctx.tools.register` and `profileContext`; DSH 0.4 Web routes use the admitted owner Peer supplied by WebServer, while DSH 0.2 retains the legacy `connection.requestRejection` path. A future DSH 0.5 that changes those APIs will need a matching plugin release.
 
 ## Install
 
-### From the maintained fork (recommended)
+### From the maintained repository (recommended)
 
-This repository is the DSH 0.4.x maintenance fork [`SoulZhou/dsh-mcp-skill-manage`](https://github.com/SoulZhou/dsh-mcp-skill-manage), currently version `0.5.7`.
+This repository, [`SoulZhou/dsh-mcp-skill-manage`](https://github.com/SoulZhou/dsh-mcp-skill-manage), is the actively maintained distribution for DSH 0.4.x (originating as an upstream fork), currently version `0.5.8`.
 
-> The upstream npm package `dsh-mcp-skill-manage@0.5.5` is the old release that rejects DSH 0.4 and still contains the `value is not lossless JSON` bug fixed in this fork. **This fork is not published to npm.**
+> The upstream npm package `dsh-mcp-skill-manage@0.5.5` is the old release that rejects DSH 0.4 and still contains the `value is not lossless JSON` bug fixed here. **This maintained distribution is not published to npm.**
 
 Clone the repository, then register it with DSH (restart or refresh the page afterwards):
 
@@ -61,7 +63,7 @@ git clone https://github.com/SoulZhou/dsh-mcp-skill-manage.git
 plugin_manager action=install_bundle target=<absolute path to the repository>
 ```
 
-Alternatively, add the fork's self-hosted market index under **Settings → Plugins → Discover → Index sources**:
+Alternatively, add the maintained repository's self-hosted market index under **Settings → Plugins → Discover → Index sources**:
 
 ```text
 https://raw.githubusercontent.com/SoulZhou/dsh-mcp-skill-manage/main/market/index.json
@@ -109,4 +111,4 @@ vulnerabilities privately as described in [SECURITY.md](SECURITY.md).
 
 ## License
 
-[MIT](LICENSE) © 2026 sunChargedd
+[MIT](LICENSE) © 2026 sunChargedd (original author); SoulZhou maintained distribution
