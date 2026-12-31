@@ -8,7 +8,7 @@
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Node](https://img.shields.io/badge/node-%3E%3D20-brightgreen)](package.json)
-[![Fork version](https://img.shields.io/badge/fork%20version-0.5.6-brightgreen)](https://github.com/SoulZhou/dsh-mcp-skill-manage)
+[![Fork version](https://img.shields.io/badge/fork%20version-0.5.7-brightgreen)](https://github.com/SoulZhou/dsh-mcp-skill-manage)
 [![CI](https://github.com/SoulZhou/dsh-mcp-skill-manage/actions/workflows/ci.yml/badge.svg)](https://github.com/SoulZhou/dsh-mcp-skill-manage/actions/workflows/ci.yml)
 [![DSH](https://img.shields.io/badge/DeepSeek%20Harness-plugin-4E7CF6)](https://github.com/deepseek-ai/deepseek-harness)
 
@@ -101,7 +101,7 @@
 
 ### 从维护 Fork 安装（推荐）
 
-本仓库是面向 DSH 0.4.x 维护的 Fork：[`SoulZhou/dsh-mcp-skill-manage`](https://github.com/SoulZhou/dsh-mcp-skill-manage)，当前版本 `0.5.6`。
+本仓库是面向 DSH 0.4.x 维护的 Fork：[`SoulZhou/dsh-mcp-skill-manage`](https://github.com/SoulZhou/dsh-mcp-skill-manage)，当前版本 `0.5.7`。
 
 > 上游 npm 的 `dsh-mcp-skill-manage@0.5.5` 是不兼容 0.4 的旧版本，也缺少本 Fork 修复的 `value is not lossless JSON` 问题；**本 Fork 尚未发布到 npm**。
 

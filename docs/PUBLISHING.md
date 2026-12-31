@@ -1,6 +1,6 @@
 # 发布与上架 / Publishing & distribution
 
-> **本 Fork 状态（`SoulZhou/dsh-mcp-skill-manage`，2026-12-31）**：维护版本为 `0.5.6`，面向 DSH 0.2.x / 0.4.x，**未发布到 npm**。本 Fork 采用 Git 源码安装或自建索引（`npm run market:build` 生成 pin 到当前提交的 `market/index.json`）。下面的“当前状态”、npm 版本与 `sunChargedd` 仓库链接是**上游原仓库的历史发布记录**，不是本 Fork 的状态。
+> **本 Fork 状态（`SoulZhou/dsh-mcp-skill-manage`，2026-12-31）**：维护版本为 `0.5.7`，面向 DSH 0.2.x / 0.4.x，**未发布到 npm**。本 Fork 采用 Git 源码安装或自建索引（`npm run market:build` 生成 pin 到当前提交的 `market/index.json`）。下面的“当前状态”、npm 版本与 `sunChargedd` 仓库链接是**上游原仓库的历史发布记录**，不是本 Fork 的状态。
 
 这个仓库有三条分发路径，按上手成本排序：
 

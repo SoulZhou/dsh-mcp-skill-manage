@@ -904,20 +904,27 @@ async function readJsonBody(req) {
 }
 
 /**
- * Answer requests that do not belong to the authenticated page.
- * Fails closed when the composition has no connection service.
+ * Answer requests that do not belong to the authenticated owner page.
+ * DSH 0.2 exposed `connection.requestRejection`; DSH 0.4 removed it and admits
+ * requests in WebServer (required by default), passing the Peer as the third
+ * handler argument. Fail closed when neither facility is available.
  */
-function rejected(ctx, req, res) {
+function rejected(ctx, req, res, peer) {
   const connection = ctx.get('connection');
   const requestRejection = connection?.requestRejection;
-  if (typeof requestRejection !== 'function') {
-    sendJson(res, 403, { ok: false, error: { code: 'untrusted', message: 'No connection service' } });
+  if (typeof requestRejection === 'function') {
+    const rejection = requestRejection.call(connection, req);
+    if (rejection === undefined) return false;
+    res.statusCode = rejection;
+    res.end();
     return true;
   }
-  const rejection = requestRejection.call(connection, req);
-  if (rejection === undefined) return false;
-  res.statusCode = rejection;
-  res.end();
+  if (typeof connection?.admit === 'function') {
+    if (peer?.principal?.kind === 'owner') return false;
+    sendJson(res, 403, { ok: false, error: { code: 'untrusted', message: 'Owner connection required' } });
+    return true;
+  }
+  sendJson(res, 403, { ok: false, error: { code: 'untrusted', message: 'No connection service' } });
   return true;
 }
 
@@ -1185,7 +1192,7 @@ export const inject = ['webServer'];
  * Internals exported for the package's own integration test (`scripts/test-actions.mjs`).
  * Not part of the plugin API; no other module should read this.
  */
-export const __test = { buildState, managerTool, resolvePaths, runAction };
+export const __test = { buildState, managerTool, rejected, resolvePaths, runAction };
 
 /**
  * Register the data routes and the agent tool.
@@ -1221,8 +1228,8 @@ export function apply(ctx) {
       ctx.webServer.register({
         kind: 'exact',
         path: ROUTE_STATE,
-        handler: async (req, res) => {
-          if (rejected(ctx, req, res)) return;
+        handler: async (req, res, peer) => {
+          if (rejected(ctx, req, res, peer)) return;
           if (req.method !== 'GET') {
             res.statusCode = 405;
             res.setHeader('allow', 'GET');
@@ -1245,8 +1252,8 @@ export function apply(ctx) {
       ctx.webServer.register({
         kind: 'exact',
         path: ROUTE_ACTION,
-        handler: async (req, res) => {
-          if (rejected(ctx, req, res)) return;
+        handler: async (req, res, peer) => {
+          if (rejected(ctx, req, res, peer)) return;
           if (req.method !== 'POST') {
             res.statusCode = 405;
             res.setHeader('allow', 'POST');

@@ -11,6 +11,17 @@ then run `npm run bump:patch|minor|major` to cut a dated release section and upd
 
 ## [Unreleased]
 
+## [0.5.7] - 2026-12-31
+
+### Fixed
+
+- The management page no longer fails with `No connection service` on DSH 0.4.
+  Web routes now use the admitted owner Peer supplied by WebServer (DSH 0.4
+  removed `connection.requestRejection`), while retaining the legacy rejection
+  path for DSH 0.2.
+- Regression coverage now verifies DSH 0.4 owner/guest route admission and the
+  legacy `requestRejection` behavior.
+
 ## [0.5.6] - 2026-12-31
 
 ### Fixed

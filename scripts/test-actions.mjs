@@ -11,10 +11,10 @@ import assert from 'node:assert/strict';
 import { mkdir, mkdtemp, readFile, readdir, realpath, rm, stat, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { __test } from '../index.js';
+import { __test, apply } from '../index.js';
 import { readZip, createZip } from '../lib/zip.js';
 
-const { buildState, managerTool, resolvePaths, runAction } = __test;
+const { buildState, managerTool, rejected, resolvePaths, runAction } = __test;
 
 const UNRELATED_PATCH = `# profile patch\n- id: ui-theme\n  name: '@deepseek-ai/dsh-client-ui-theme'\n  config:\n    fontSize: 13\n`;
 const UNRELATED_TOML = `model = "gpt-test"\n\n[model_providers.custom]\nname = "custom"\nbase_url = "http://127.0.0.1:8317/v1"\n\n[mcp_servers.keep]\ncommand = "node"\nargs = ["keep.js"]\n`;
@@ -581,6 +581,70 @@ process.stdin.on('data', (chunk) => {
   assert.ok(Array.isArray(state.warnings));
   assert.ok(state.capabilities.backups.includes('.mcp-skill-manager'));
   check('final snapshot is consistent');
+
+  // --- web route admission --------------------------------------------------
+  const responseStub = () => ({
+    statusCode: 200,
+    headers: {},
+    body: '',
+    setHeader(name, value) {
+      this.headers[name.toLowerCase()] = value;
+    },
+    end(chunk) {
+      this.body = chunk === undefined ? '' : String(chunk);
+    },
+  });
+  const respond = (connection, peer) => {
+    const res = responseStub();
+    const blocked = rejected({ get: (name) => (name === 'connection' ? connection : undefined) }, { headers: {} }, res, peer);
+    return { blocked, res };
+  };
+  const ownerPeer = { principal: { kind: 'owner' } };
+  const guestPeer = { principal: { kind: 'guest' } };
+  const modernConnection = { admit() { throw new Error('WebServer already admitted this request'); } };
+  let reply = respond(modernConnection, ownerPeer);
+  assert.equal(reply.blocked, false);
+  reply = respond(modernConnection, guestPeer);
+  assert.equal(reply.blocked, true);
+  assert.equal(reply.res.statusCode, 403);
+  assert.equal(JSON.parse(reply.res.body).error.message, 'Owner connection required');
+  reply = respond(modernConnection, undefined);
+  assert.equal(reply.blocked, true);
+  reply = respond(undefined, ownerPeer);
+  assert.equal(reply.blocked, true);
+  assert.equal(JSON.parse(reply.res.body).error.message, 'No connection service');
+  reply = respond({ requestRejection() { return 401; } }, undefined);
+  assert.equal(reply.blocked, true);
+  assert.equal(reply.res.statusCode, 401);
+  let legacyChecked = false;
+  const legacyReq = { headers: {}, passed: true };
+  const legacyRes = responseStub();
+  const legacyBlocked = rejected(
+    { get: (name) => (name === 'connection' ? { requestRejection(req) { legacyChecked = req.passed; return undefined; } } : undefined) },
+    legacyReq,
+    legacyRes,
+  );
+  assert.equal(legacyBlocked, false);
+  assert.equal(legacyChecked, true);
+
+  const routes = new Map();
+  apply({
+    webServer: { register(route) { routes.set(route.path, route); return () => {}; } },
+    get(name) { return name === 'connection' ? modernConnection : undefined; },
+    effect(fn) { fn(); },
+    inject() {},
+  });
+  assert.deepEqual([...routes.keys()].sort(), ['/mcp-skill-manager/action', '/mcp-skill-manager/state']);
+  let routeRes = responseStub();
+  await routes.get('/mcp-skill-manager/state').handler({ method: 'POST', headers: {} }, routeRes, ownerPeer);
+  assert.equal(routeRes.statusCode, 405);
+  routeRes = responseStub();
+  await routes.get('/mcp-skill-manager/state').handler({ method: 'GET', headers: {} }, routeRes, guestPeer);
+  assert.equal(routeRes.statusCode, 403);
+  routeRes = responseStub();
+  await routes.get('/mcp-skill-manager/action').handler({ method: 'GET', headers: {} }, routeRes, ownerPeer);
+  assert.equal(routeRes.statusCode, 405);
+  check('web routes accept the DSH 0.4 admitted owner Peer and reject guests');
 
   const remaining = await readdir(root);
   assert.ok(remaining.length > 0);

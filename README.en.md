@@ -8,7 +8,7 @@
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Node](https://img.shields.io/badge/node-%3E%3D20-brightgreen)](package.json)
-[![Fork version](https://img.shields.io/badge/fork%20version-0.5.6-brightgreen)](https://github.com/SoulZhou/dsh-mcp-skill-manage)
+[![Fork version](https://img.shields.io/badge/fork%20version-0.5.7-brightgreen)](https://github.com/SoulZhou/dsh-mcp-skill-manage)
 [![CI](https://github.com/SoulZhou/dsh-mcp-skill-manage/actions/workflows/ci.yml/badge.svg)](https://github.com/SoulZhou/dsh-mcp-skill-manage/actions/workflows/ci.yml)
 
 [中文](README.md) | **English**
@@ -47,7 +47,7 @@ A [DeepSeek Harness (DSH)](https://github.com/deepseek-ai/deepseek-harness) Web 
 
 ### From the maintained fork (recommended)
 
-This repository is the DSH 0.4.x maintenance fork [`SoulZhou/dsh-mcp-skill-manage`](https://github.com/SoulZhou/dsh-mcp-skill-manage), currently version `0.5.6`.
+This repository is the DSH 0.4.x maintenance fork [`SoulZhou/dsh-mcp-skill-manage`](https://github.com/SoulZhou/dsh-mcp-skill-manage), currently version `0.5.7`.
 
 > The upstream npm package `dsh-mcp-skill-manage@0.5.5` is the old release that rejects DSH 0.4 and still contains the `value is not lossless JSON` bug fixed in this fork. **This fork is not published to npm.**
 
