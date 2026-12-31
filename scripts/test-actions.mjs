@@ -65,6 +65,26 @@ const check = (label) => {
   process.stdout.write(`ok ${passed} - ${label}\n`);
 };
 
+/** Mirror DSH's strict tool-output check: only lossless JSON values are allowed. */
+function assertLossless(value, at = 'output') {
+  if (value === null || typeof value === 'string' || typeof value === 'boolean') return;
+  if (typeof value === 'number') {
+    assert.ok(Number.isFinite(value), `${at} must be a finite number`);
+    assert.ok(!Object.is(value, -0), `${at} must not be negative zero`);
+    return;
+  }
+  assert.equal(typeof value, 'object', `${at} must be JSON data, got ${typeof value}`);
+  assert.ok(
+    Array.isArray(value) || Object.getPrototypeOf(value) === Object.prototype,
+    `${at} must be a plain object or array`,
+  );
+  if (Array.isArray(value)) {
+    value.forEach((item, index) => assertLossless(item, `${at}[${index}]`));
+    return;
+  }
+  for (const [key, item] of Object.entries(value)) assertLossless(item, `${at}.${key}`);
+}
+
 try {
   await mkdir(path.dirname(patchFile), { recursive: true });
   await mkdir(env.CODEX_HOME, { recursive: true });
@@ -539,8 +559,13 @@ process.stdin.on('data', (chunk) => {
   const tool = managerTool(paths);
   const overview = await tool.execute({ action: 'overview' });
   assert.ok(overview.skills >= 1);
+  assertLossless(overview, 'overview');
   const listed = await tool.execute({ action: 'list_skills' });
   assert.ok(listed.skills.some((skill) => skill.name === 'beta'));
+  assertLossless(listed, 'list_skills');
+  const mcpListed = await tool.execute({ action: 'list_mcp' });
+  assert.ok(mcpListed.servers.length >= 1);
+  assertLossless(mcpListed, 'list_mcp');
   const readTool = await tool.execute({ action: 'read_skill', skillKey: beta.key });
   assert.match(readTool.body, /Edited body/);
   const searched = await tool.execute({ action: 'search_skills', query: 'Edited body' });

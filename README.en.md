@@ -8,8 +8,8 @@
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Node](https://img.shields.io/badge/node-%3E%3D20-brightgreen)](package.json)
-[![npm](https://img.shields.io/npm/v/dsh-mcp-skill-manage.svg)](https://www.npmjs.com/package/dsh-mcp-skill-manage)
-[![CI](https://github.com/sunChargedd/dsh-mcp-skill-manage/actions/workflows/ci.yml/badge.svg)](https://github.com/sunChargedd/dsh-mcp-skill-manage/actions/workflows/ci.yml)
+[![Fork version](https://img.shields.io/badge/fork%20version-0.5.6-brightgreen)](https://github.com/SoulZhou/dsh-mcp-skill-manage)
+[![CI](https://github.com/SoulZhou/dsh-mcp-skill-manage/actions/workflows/ci.yml/badge.svg)](https://github.com/SoulZhou/dsh-mcp-skill-manage/actions/workflows/ci.yml)
 
 [中文](README.md) | **English**
 
@@ -37,26 +37,34 @@ A [DeepSeek Harness (DSH)](https://github.com/deepseek-ai/deepseek-harness) Web 
 
 | | Requirement |
 | --- | --- |
-| **DSH** | `>=0.2.1-rc.3 <0.3.0` (developed and verified against DSH Desktop / `@deepseek-ai/dsh-app-boot` **0.2.1-rc.3**) |
+| **DSH** | **`>=0.2.1-rc.3 <0.3.0` or `>=0.4.0-0 <0.5.0-0`**. This fork is tested against **DSH Desktop 0.4.0-rc.2** on Windows for `mcp_skill_manager` `overview`, `list_mcp` and `list_skills`; upstream 0.5.5 was verified against 0.2.1-rc.3 |
 | **Node.js** | `>=20` (the runtime DSH ships; the plugin has zero npm dependencies) |
-| **Platform** | verified on macOS; the test suite is cross-platform (CI runs on Linux without a DSH runtime) |
+| **Platform** | upstream verified on macOS; the test suite is cross-platform and passes in full on this fork under Windows 11 + Node 24.21.0 |
 
-`package.json` declares `engines.dsh`, so DSH checks compatibility before installing or loading the plugin and refuses it with a clear message instead of crashing at runtime. The self-hosted market index carries the same requirement. The plugin uses the `sidebar.panellist` / `main` slots, `ctx.locale`, `ctx.webServer.register`, `ctx.tools.register`, `profileContext` and `connection.requestRejection`; a future DSH 0.3 that changes those APIs will need a matching plugin release.
+`package.json` declares `engines.dsh`, so DSH checks compatibility before installing or loading the plugin and refuses it with a clear message instead of crashing at runtime. The self-hosted market index carries the same requirement. The plugin uses the `sidebar.panellist` / `main` slots, `ctx.locale`, `ctx.webServer.register`, `ctx.tools.register`, `profileContext` and `connection.requestRejection`; a future DSH 0.5 that changes those APIs will need a matching plugin release.
 
 ## Install
 
-### From npm (recommended)
+### From the maintained fork (recommended)
 
-Package: [`dsh-mcp-skill-manage`](https://www.npmjs.com/package/dsh-mcp-skill-manage) (current version `0.5.5`).
+This repository is the DSH 0.4.x maintenance fork [`SoulZhou/dsh-mcp-skill-manage`](https://github.com/SoulZhou/dsh-mcp-skill-manage), currently version `0.5.6`.
 
-```text
-plugin_manager action=install_bundle target=dsh-mcp-skill-manage@0.5.5
-```
+> The upstream npm package `dsh-mcp-skill-manage@0.5.5` is the old release that rejects DSH 0.4 and still contains the `value is not lossless JSON` bug fixed in this fork. **This fork is not published to npm.**
 
-or with the DSH CLI:
+Clone the repository, then register it with DSH (restart or refresh the page afterwards):
 
 ```bash
-dsh plugin add dsh-mcp-skill-manage@0.5.5
+git clone https://github.com/SoulZhou/dsh-mcp-skill-manage.git
+```
+
+```text
+plugin_manager action=install_bundle target=<absolute path to the repository>
+```
+
+Alternatively, add the fork's self-hosted market index under **Settings → Plugins → Discover → Index sources**:
+
+```text
+https://raw.githubusercontent.com/SoulZhou/dsh-mcp-skill-manage/main/market/index.json
 ```
 
 Then refresh the Web page: a plug icon named “MCP & Skills” appears in the left sidebar (entry id `mcp-skill-manager`).
@@ -74,7 +82,7 @@ plugin_manager action=install_bundle target=<absolute path to this repo>
 Node.js >= 20, zero runtime dependencies, no build step.
 
 ```bash
-git clone https://github.com/sunChargedd/dsh-mcp-skill-manage.git
+git clone https://github.com/SoulZhou/dsh-mcp-skill-manage.git
 cd dsh-mcp-skill-manage
 npm test
 ```

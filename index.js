@@ -925,6 +925,31 @@ function rejected(ctx, req, res) {
 // Tool
 // ---------------------------------------------------------------------------
 
+/** Strip values that JSON and DSH's lossless tool-output validator cannot carry. */
+function losslessJson(value) {
+  if (value === null || typeof value === 'string' || typeof value === 'boolean') return value;
+  if (typeof value === 'number') {
+    if (!Number.isFinite(value)) return null;
+    return Object.is(value, -0) ? 0 : value;
+  }
+  if (typeof value === 'bigint') return value.toString();
+  if (Array.isArray(value)) {
+    return value.map((item) => {
+      const converted = losslessJson(item);
+      return converted === undefined ? null : converted;
+    });
+  }
+  if (typeof value === 'object') {
+    const converted = {};
+    for (const [key, item] of Object.entries(value)) {
+      const next = losslessJson(item);
+      if (next !== undefined) converted[key] = next;
+    }
+    return converted;
+  }
+  return undefined;
+}
+
 /** Compact a skill for model consumption (drops frontmatter round-trip data). */
 function skillSummary(skill) {
   return {
@@ -1032,7 +1057,8 @@ function managerTool(paths) {
     execute: async (args) => {
       const action = typeof args?.action === 'string' ? args.action : '';
       const params = args !== null && typeof args === 'object' ? args : {};
-      switch (action) {
+      const value = await (async () => {
+        switch (action) {
         case 'overview': {
           const state = await buildState(paths, await loadSettings(paths));
           return {
@@ -1130,7 +1156,9 @@ function managerTool(paths) {
         }
         default:
           throw new Error(`unknown action "${action}"; expected one of ${TOOL_ACTIONS.join(', ')}`);
-      }
+        }
+      })();
+      return losslessJson(value);
     },
   };
 }
