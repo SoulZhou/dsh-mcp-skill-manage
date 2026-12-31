@@ -39,7 +39,7 @@ A [DeepSeek Harness (DSH)](https://github.com/deepseek-ai/deepseek-harness) Web 
 | --- | --- |
 | **DSH** | **`>=0.2.1-rc.3 <0.3.0` or `>=0.4.0-0 <0.5.0-0`**. This fork is tested against **DSH Desktop 0.4.0-rc.2** on Windows for `mcp_skill_manager` `overview`, `list_mcp` and `list_skills`; upstream 0.5.5 was verified against 0.2.1-rc.3 |
 | **Node.js** | `>=20` (the runtime DSH ships; the plugin has zero npm dependencies) |
-| **Platform** | upstream verified on macOS; the test suite is cross-platform and passes in full on this fork under Windows 11 + Node 24.21.0 |
+| **Platform** | upstream verified on macOS; the test suite is cross-platform and passes in full on this fork under Windows 10 (10.0.19045) + Node 24.21.0 |
 
 `package.json` declares `engines.dsh`, so DSH checks compatibility before installing or loading the plugin and refuses it with a clear message instead of crashing at runtime. The self-hosted market index carries the same requirement. The plugin uses the `sidebar.panellist` / `main` slots, `ctx.locale`, `ctx.webServer.register`, `ctx.tools.register`, `profileContext` and `connection.requestRejection`; a future DSH 0.5 that changes those APIs will need a matching plugin release.
 

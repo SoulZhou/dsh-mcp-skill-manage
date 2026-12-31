@@ -150,7 +150,7 @@ plugin_manager action=install_bundle target=<仓库绝对路径>
 | --- | --- |
 | **DSH** | **`>=0.2.1-rc.3 <0.3.0` 或 `>=0.4.0-0 <0.5.0-0`**。本 Fork 已在 **DSH Desktop 0.4.0-rc.2**（Windows）上实测 `mcp_skill_manager` 的 `overview`、`list_mcp`、`list_skills`；上游 0.5.5 的验证基线为 0.2.1-rc.3 |
 | **Node.js** | `>=20`（跟随 DSH 内置运行时；插件本身零 npm 依赖） |
-| **平台** | 上游实机验证 macOS；测试套件跨平台，本 Fork 在 Windows 11 + Node 24.21.0 上全量通过 |
+| **平台** | 上游实机验证 macOS；测试套件跨平台，本 Fork 在 Windows 10（10.0.19045）+ Node 24.21.0 上全量通过 |
 
 - `package.json` 声明了 `engines.dsh`。DSH 在安装/启动前会做兼容性检查：版本不满足时会**阻止加载并给出提示**，而不是加载后崩溃。
 - 自建市场索引 `market/index.json` 的版本条目同样携带 `engines.dsh`，Discover 可据此展示兼容性。
