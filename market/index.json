@@ -49,12 +49,12 @@
       },
       "versions": [
         {
-          "version": "0.5.6",
-          "publishTimestamp": 1798700876,
+          "version": "0.5.7",
+          "publishTimestamp": 1798701672,
           "source": {
             "type": "git",
             "url": "https://github.com/SoulZhou/dsh-mcp-skill-manage",
-            "commit": "11a622edfb4d16f1967b89a0abf4772b7ffcfe62"
+            "commit": "29682167ca1936af72661ede56f1590013bcd8f9"
           },
           "engines": {
             "dsh": ">=0.2.1-rc.3 <0.3.0 || >=0.4.0-0 <0.5.0-0"
